@@ -1,0 +1,821 @@
+<!doctype html>
+<!-- 
+  Declares the document type as HTML5.
+  This tells the browser to render the page in standards mode.
+-->
+
+<html lang="en">
+  <!-- 
+    Root element of the HTML document.
+    
+    lang="en":
+    - declares that the main language of the page is English
+    - helps screen readers pronounce text correctly
+    - helps search engines and translation tools
+  -->
+
+  <head>
+    <!-- 
+      The <head> contains metadata about the document.
+      It is not page content shown as part of the visible body layout.
+      It stores:
+      - document metadata
+      - SEO metadata
+      - social sharing metadata
+      - external resource links (CSS, favicon, etc.)
+    -->
+
+    <!-- Basic document metadata -->
+
+    <meta charset="UTF-8" />
+    <!-- 
+      Defines the character encoding as UTF-8.
+      
+      charset="UTF-8":
+      - allows proper display of letters, punctuation, symbols, accented characters, etc.
+      - UTF-8 is the standard modern encoding for the web
+    -->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- 
+      Controls the viewport on mobile devices.
+      
+      name="viewport":
+      - tells the browser this meta is about viewport behavior
+      
+      content="width=device-width, initial-scale=1.0":
+      - width=device-width -> sets the viewport width to the device width
+      - initial-scale=1.0 -> sets initial zoom level to 100%
+      
+      Purpose:
+      - essential for responsive design
+      - prevents mobile browsers from rendering the page as a zoomed-out desktop page
+    -->
+
+    <!-- SEO -->
+
+    <title>Studio North — Contemporary Architecture & Digital Design</title>
+    <!-- 
+      Defines the page title.
+      
+      Purpose:
+      - appears in browser tabs
+      - used by search engines as the main page title
+      - important for SEO and usability
+      
+      Strategy applied:
+      - concise but descriptive
+      - includes brand + topic
+    -->
+
+    <meta
+      name="description"
+      content="Studio North is a contemporary architecture and digital design practice focused on sustainable spaces, computational workflows, and human-centered environments."
+    />
+    <!-- 
+      Meta description for search engines and previews.
+      
+      name="description":
+      - identifies this meta tag as the page description
+      
+      content="...":
+      - the actual description text
+      
+      Purpose:
+      - often shown in search engine result snippets
+      - summarizes the page
+    -->
+
+    <meta
+      name="keywords"
+      content="architecture, digital design, BIM, sustainable design, computational design"
+    />
+    <!-- 
+      Historically used for search keywords.
+      Today it has little or no SEO value for major search engines.
+      
+      name="keywords":
+      - category of metadata
+      
+      content="comma-separated words":
+      - keywords related to the page
+      
+      Note:
+      - acceptable as an example
+      - not essential in contemporary SEO strategy
+    -->
+
+    <meta name="author" content="Studio North" />
+    <!-- 
+      Indicates the author or organization behind the document.
+      
+      name="author":
+      - metadata type
+      
+      content="Studio North":
+      - author value
+    -->
+
+    <meta name="robots" content="index, follow" />
+    <!-- 
+      Gives crawling/indexing instructions to search engine robots.
+      
+      name="robots":
+      - this meta concerns search bots
+      
+      content="index, follow":
+      - index -> allow the page to be indexed
+      - follow -> allow bots to follow links on the page
+    -->
+
+    <!-- Theme / browser integration -->
+
+    <meta name="theme-color" content="#ffffff" />
+    <!-- 
+      Suggests a browser UI theme color on supported devices/browsers.
+      
+      content="#ffffff":
+      - white theme color
+      
+      Used in some mobile browsers for browser chrome / UI coloring.
+    -->
+
+    <!-- Open Graph -->
+    <!-- 
+      Open Graph metadata improves how the page appears when shared on social platforms.
+      These properties are commonly used by Facebook, LinkedIn, messaging apps, etc.
+    -->
+
+    <meta
+      property="og:title"
+      content="Studio North — Contemporary Architecture & Digital Design"
+    />
+    <!-- 
+      property="og:title":
+      - Open Graph title
+      
+      content="...":
+      - title shown in social previews
+    -->
+
+    <meta
+      property="og:description"
+      content="Architecture, sustainability, and digital design solutions for contemporary projects."
+    />
+    <!-- 
+      Open Graph description for social sharing previews.
+    -->
+
+    <meta property="og:type" content="website" />
+    <!-- 
+      Defines the Open Graph object type.
+      
+      content="website":
+      - indicates this is a standard website page
+    -->
+
+    <meta property="og:url" content="https://www.studionorth.example" />
+    <!-- 
+      Canonical public URL for social sharing contexts.
+    -->
+
+    <meta
+      property="og:image"
+      content="https://www.studionorth.example/preview.jpg"
+    />
+    <!-- 
+      Image used in social previews.
+      
+      Good practice:
+      - use an absolute URL
+      - image should be optimized and appropriately sized
+    -->
+
+    <!-- Favicon -->
+
+    <link rel="icon" href="/favicon.ico" />
+    <!-- 
+      Links the favicon.
+      
+      rel="icon":
+      - defines the relationship of the linked file to the document
+      
+      href="/favicon.ico":
+      - path to the icon file
+    -->
+
+    <!-- Canonical -->
+
+    <link rel="canonical" href="https://www.studionorth.example/" />
+    <!-- 
+      Indicates the preferred canonical URL for this page.
+      
+      Purpose:
+      - helps reduce duplicate-content ambiguity
+      - helps search engines understand the preferred URL
+    -->
+
+    <!-- Styles -->
+
+    <link rel="stylesheet" href="styles.css" />
+    <!-- 
+      Links the external CSS stylesheet.
+      
+      rel="stylesheet":
+      - indicates that the linked file is a stylesheet
+      
+      href="styles.css":
+      - path to the CSS file
+      
+      Strategy applied:
+      - separates structure/content (HTML) from presentation (CSS)
+    -->
+  </head>
+
+  <body>
+    <!-- 
+      The <body> contains all visible page content.
+      This is the actual document content rendered in the browser window.
+    -->
+
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <!-- 
+      Accessibility feature: skip link.
+      
+      Element choice:
+      - <a> is correct because this navigates to a location in the page
+      
+      class="skip-link":
+      - CSS hook used to visually hide/show/style the element
+      
+      href="#main-content":
+      - fragment identifier linking to the element whose id is "main-content"
+      
+      Purpose:
+      - allows keyboard and screen reader users to bypass repeated navigation
+      - improves accessibility and usability
+    -->
+
+    <header>
+      <!-- 
+        Page-level header landmark.
+        
+        Purpose:
+        - introductory content for the page
+        - often contains site branding, logo, navigation, search, etc.
+        
+        Sectioning/landmark role:
+        - <header> is a semantic landmark element
+      -->
+
+      <div class="container">
+        <!-- 
+          Generic grouping container.
+          
+          Why <div> here?
+          - this wrapper is for layout/width control
+          - it has no semantic meaning by itself
+          - therefore <div> is appropriate
+        
+          class="container":
+          - layout class for CSS
+          - typically used to center content and constrain max width
+        -->
+
+        <p class="site-title">
+          <!-- 
+            Paragraph used to hold the site title/brand text.
+            
+            Why <p> and not heading?
+            - the site name here functions as branding, not as the document's main content heading
+            - the page's real main heading will be the <h1> in the hero section
+          -->
+
+          <a href="/" aria-label="Studio North home">Studio North</a>
+          <!-- 
+            Link to the homepage.
+            
+            href="/":
+            - points to the site root/home page
+            
+            aria-label="Studio North home":
+            - accessible label clarifying the destination for assistive technologies
+            - useful when link context may be ambiguous
+            
+            Element choice:
+            - <a> is correct because this navigates to another resource/location
+          -->
+        </p>
+
+        <nav aria-label="Primary">
+          <!-- 
+            Navigation landmark.
+            
+            Purpose:
+            - groups major navigation links
+            
+            aria-label="Primary":
+            - gives the navigation landmark an accessible name
+            - useful when a page may have multiple nav regions
+            - "Primary" means this is the main site navigation
+          -->
+
+          <ul>
+            <!-- 
+              Unordered list of navigation items.
+              
+              Why a list?
+              - navigation menus are sets of related links
+              - lists are semantically appropriate for grouped navigation items
+            -->
+
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#insights">Insights</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <!-- 
+              Each <li> is one navigation item.
+              Each <a> is an in-page anchor link.
+              
+              Example:
+              href="#about"
+              - links to the element whose id="about"
+              - this supports page section navigation
+            -->
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <!-- 
+        Main landmark of the page.
+        
+        Purpose:
+        - contains the primary unique content of the page
+        - there should generally be only one <main> per page
+        
+        id="main-content":
+        - target for the skip link at the top of the page
+        - improves keyboard accessibility
+      -->
+
+      <section aria-labelledby="hero-title">
+        <!-- 
+          Thematic section: hero/introduction block.
+          
+          Why <section>?
+          - this is a distinct thematic part of the page
+          - it has its own heading (<h1>)
+          
+          aria-labelledby="hero-title":
+          - gives the section an accessible name
+          - the section is named by the element whose id="hero-title"
+        -->
+
+        <div class="container">
+          <!-- layout wrapper -->
+
+          <p>Architecture · Sustainability · Digital Workflows</p>
+          <!-- 
+            Introductory supporting text / eyebrow text.
+            A paragraph is correct because this is a short textual statement.
+          -->
+
+          <h1 id="hero-title">
+            Designing spaces for a more intelligent built environment
+          </h1>
+          <!-- 
+            Main heading of the page.
+            
+            Why <h1>?
+            - this expresses the principal subject of the page
+            - this is the top-level heading in the document outline
+            
+            id="hero-title":
+            - used by aria-labelledby on the parent section
+          -->
+
+          <p>
+            We combine architecture, technology, and environmental thinking to
+            create places that are functional, expressive, and future-ready.
+          </p>
+          <!-- 
+            Supporting descriptive paragraph for the hero section.
+          -->
+
+          <p>
+            <a href="#projects">View projects</a>
+            <a href="#contact">Start a conversation</a>
+          </p>
+          <!-- 
+            Group of call-to-action links.
+            
+            Note:
+            - this works semantically
+            - in a production version, this group could also be wrapped in a <div class="hero-actions">
+              because the purpose is more layout/action grouping than paragraph prose
+          -->
+        </div>
+      </section>
+
+      <section id="about" aria-labelledby="about-title">
+        <!-- 
+          Thematic "About" section.
+          
+          id="about":
+          - target for the nav link href="#about"
+          
+          aria-labelledby="about-title":
+          - gives the section an accessible name using the h2
+        -->
+
+        <div class="container">
+          <header>
+            <!-- 
+              Section-level header.
+              
+              Important:
+              - <header> can be used inside sections/articles, not only at page top
+              - here it introduces this section specifically
+            -->
+
+            <h2 id="about-title">About</h2>
+            <!-- 
+              Second-level heading.
+              
+              Why <h2>?
+              - this is a major section under the page's h1
+            -->
+          </header>
+
+          <p>
+            Studio North is a multidisciplinary practice working across
+            architecture, digital modeling, and design strategy. Our approach
+            balances human experience, technical precision, and long-term
+            environmental performance.
+          </p>
+        </div>
+      </section>
+
+      <section id="services" aria-labelledby="services-title">
+        <!-- 
+          Thematic section describing services.
+          
+          id="services":
+          - anchor target for navigation
+          
+          aria-labelledby="services-title":
+          - names the section through its heading
+        -->
+
+        <div class="container">
+          <header>
+            <h2 id="services-title">Services</h2>
+            <p>Our work spans concept, delivery, and digital support.</p>
+            <!-- 
+              Section intro text.
+            -->
+          </header>
+
+          <div class="grid">
+            <!-- 
+              Generic layout wrapper for a grid of service items.
+              
+              Why <div>?
+              - this exists for layout structure
+              - it does not introduce new document meaning
+              
+              class="grid":
+              - CSS layout class for grid/flex presentation
+            -->
+
+            <article aria-labelledby="service-architecture">
+              <!-- 
+                Self-contained service item.
+                
+                Why <article>?
+                - each service card can stand as its own unit of content
+                - self-contained and reusable
+              
+                aria-labelledby="service-architecture":
+                - gives the article an accessible name from its h3
+              -->
+
+              <h3 id="service-architecture">Architectural Design</h3>
+              <!-- 
+                Third-level heading.
+                
+                Why <h3>?
+                - this is a subsection/item inside the "Services" section
+              -->
+
+              <p>
+                From early concept studies to developed proposals and
+                coordinated technical packages.
+              </p>
+            </article>
+
+            <article aria-labelledby="service-bim">
+              <h3 id="service-bim">BIM & Digital Modeling</h3>
+              <p>
+                Model structuring, family strategy, coordination workflows, and
+                project information management.
+              </p>
+            </article>
+
+            <article aria-labelledby="service-sustainability">
+              <h3 id="service-sustainability">Sustainability Consulting</h3>
+              <p>
+                Environmental analysis, passive design thinking, and
+                performance-led decision support.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects" aria-labelledby="projects-title">
+        <!-- 
+          Thematic section containing project entries.
+          
+          Strategy applied:
+          - major section = <section>
+          - each project = <article>
+        -->
+
+        <div class="container">
+          <header>
+            <h2 id="projects-title">Selected Projects</h2>
+          </header>
+
+          <article>
+            <!-- 
+              A single project entry.
+              
+              Why <article>?
+              - a project card/case study is self-contained content
+              - it could be reused independently in another context
+            -->
+
+            <header>
+              <!-- 
+                Article-level header introducing this project item.
+              -->
+
+              <h3>Riverside Learning Center</h3>
+
+              <p>
+                <time datetime="2025">2025</time> · Public Education · Rennes
+              </p>
+              <!-- 
+                <time> represents a machine-readable date/time value.
+                
+                datetime="2025":
+                - machine-readable value
+                - visible text is also "2025"
+                
+                Purpose:
+                - adds semantic meaning to date information
+              -->
+            </header>
+
+            <p>
+              A flexible educational building designed around daylight,
+              adaptability, and low-carbon material choices.
+            </p>
+
+            <figure>
+              <!-- 
+                Figure groups media with an optional caption.
+                
+                Why <figure>?
+                - the image and caption form one semantic unit
+              -->
+
+              <img
+                src="images/riverside-learning-center.jpg"
+                alt="Exterior view of the Riverside Learning Center with timber façade and landscaped forecourt"
+                width="1200"
+                height="800"
+              />
+              <!-- 
+                Image element.
+                
+                src="...":
+                - file path to the image
+                
+                alt="...":
+                - alternative text describing the meaningful content of the image
+                - essential for accessibility
+                
+                width="1200" height="800":
+                - intrinsic dimensions
+                - help browsers reserve space early
+                - reduces layout shift
+                - good for performance/stability
+              -->
+
+              <figcaption>
+                The project emphasizes openness, natural light, and civic
+                presence.
+              </figcaption>
+              <!-- 
+                Caption for the figure.
+                Semantically tied to the image above.
+              -->
+            </figure>
+          </article>
+
+          <article>
+            <header>
+              <h3>Harbor Housing Prototype</h3>
+              <p>
+                <time datetime="2024">2024</time> · Residential Research ·
+                Nantes
+              </p>
+            </header>
+
+            <p>
+              A modular housing study exploring dense urban living through
+              flexible layouts and prefabricated systems.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <aside aria-labelledby="insights-title">
+        <!-- 
+          Complementary content related to the main page.
+          
+          Why <aside>?
+          - "Insights" is related to the site/topic
+          - but it is secondary/tangential compared to the core main sections
+          
+          aria-labelledby="insights-title":
+          - labels the aside using its heading
+        -->
+
+        <div class="container">
+          <h2 id="insights-title">Insights</h2>
+
+          <ul>
+            <!-- 
+              Unordered list of related article links.
+            -->
+
+            <li>
+              <a
+                href="/articles/what-semantic-html-really-does-for-accessibility"
+              >
+                What semantic HTML really does for accessibility
+              </a>
+            </li>
+
+            <li>
+              <a href="/articles/designing-bim-workflows-for-small-practices">
+                Designing BIM workflows for small practices
+              </a>
+            </li>
+
+            <li>
+              <a
+                href="/articles/the-role-of-structure-in-digital-design-systems"
+              >
+                The role of structure in digital design systems
+              </a>
+            </li>
+          </ul>
+        </div>
+      </aside>
+    </main>
+
+    <footer id="contact">
+      <!-- 
+        Page footer landmark.
+        
+        Purpose:
+        - contains footer-level information
+        - often includes contact details, legal information, newsletter, etc.
+        
+        id="contact":
+        - target for the nav link href="#contact"
+      -->
+
+      <div class="container">
+        <section aria-labelledby="contact-title">
+          <!-- 
+            Footer contains multiple thematic groups.
+            Using <section> inside footer is valid when each has its own theme/heading.
+          -->
+
+          <h2 id="contact-title">Contact</h2>
+
+          <address>
+            <!-- 
+              Contact information for the organization/page owner.
+              
+              Why <address>?
+              - specifically intended for contact information related to the nearest article/body/site owner
+            -->
+
+            <p>Studio North</p>
+            <p>14 Quai du Design, Rennes, France</p>
+
+            <p>
+              <a href="mailto:hello@studionorth.example">
+                hello@studionorth.example
+              </a>
+            </p>
+            <!-- 
+              mailto: link
+              - opens the user’s email client
+            -->
+
+            <p><a href="tel:+33123456789">+33 1 23 45 67 89</a></p>
+            <!-- 
+              tel: link
+              - allows supported devices to initiate a phone call
+            -->
+          </address>
+        </section>
+
+        <section aria-labelledby="newsletter-title">
+          <h2 id="newsletter-title">Newsletter</h2>
+
+          <form action="/subscribe" method="post">
+            <!-- 
+              Form for newsletter subscription.
+              
+              action="/subscribe":
+              - URL where form data is sent
+              
+              method="post":
+              - data will be sent via HTTP POST
+              - appropriate for form submission that changes server-side state
+            -->
+
+            <label for="email">Email address</label>
+            <!-- 
+              Form label.
+              
+              for="email":
+              - associates this label with the input whose id="email"
+              
+              Accessibility:
+              - essential for usable forms
+            -->
+
+            <input
+              id="email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              required
+            />
+            <!-- 
+              Email input field.
+              
+              id="email":
+              - unique identifier
+              - links the input to the label via for="email"
+              
+              name="email":
+              - form field name sent to the server
+              
+              type="email":
+              - semantic input type for email addresses
+              - enables validation and appropriate keyboard on mobile
+              
+              autocomplete="email":
+              - hints browser autofill behavior
+              
+              required:
+              - boolean attribute
+              - field must be filled before submission
+            -->
+
+            <button type="submit">Subscribe</button>
+            <!-- 
+              Button for submitting the form.
+              
+              Why <button>?
+              - this triggers an action in the current interface
+              
+              type="submit":
+              - submits the form
+            -->
+          </form>
+        </section>
+
+        <small>&copy; 2026 Studio North. All rights reserved.</small>
+        <!-- 
+          Small print / legal-style note.
+          
+          <small> indicates side comments or fine print.
+        -->
+      </div>
+    </footer>
+  </body>
+</html>

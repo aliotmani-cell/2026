@@ -1,0 +1,763 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="A real-world HTML5 page demonstrating semantic structure and element usage."
+    />
+    <meta name="author" content="Ali OTMANI" />
+    <title>Semantic HTML5 Demo Page</title>
+
+    <base href="/" />
+    <link rel="stylesheet" href="styles.css" />
+
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        line-height: 1.6;
+        margin: 0;
+        color: #222;
+        background: #f7f7f7;
+      }
+
+      header,
+      main,
+      footer,
+      section,
+      article,
+      aside,
+      nav {
+        display: block;
+      }
+
+      .site-header,
+      .site-footer {
+        background: #1f2937;
+        color: white;
+        padding: 1rem 1.5rem;
+      }
+
+      .site-header a,
+      .site-footer a {
+        color: #fff;
+      }
+
+      .layout {
+        display: grid;
+        grid-template-columns: 1fr 300px;
+        gap: 1.5rem;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 1.5rem;
+      }
+
+      .content,
+      .sidebar,
+      .card {
+        background: white;
+        border-radius: 10px;
+        padding: 1rem 1.25rem;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+      }
+
+      nav ul {
+        display: flex;
+        gap: 1rem;
+        list-style: none;
+        padding: 0;
+        margin: 0.5rem 0 0;
+        flex-wrap: wrap;
+      }
+
+      figure {
+        margin: 1rem 0;
+      }
+
+      img,
+      video,
+      iframe,
+      object,
+      embed,
+      svg,
+      canvas {
+        max-width: 100%;
+        display: block;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 1rem;
+      }
+
+      th,
+      td {
+        border: 1px solid #ccc;
+        padding: 0.5rem;
+        text-align: left;
+      }
+
+      form {
+        display: grid;
+        gap: 1rem;
+        margin-top: 1rem;
+      }
+
+      fieldset {
+        border: 1px solid #ccc;
+        padding: 1rem;
+        border-radius: 8px;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 0.25rem;
+        font-weight: bold;
+      }
+
+      input,
+      select,
+      textarea,
+      button,
+      meter,
+      progress {
+        width: 100%;
+        max-width: 100%;
+        padding: 0.5rem;
+        font: inherit;
+        box-sizing: border-box;
+      }
+
+      button {
+        cursor: pointer;
+        width: auto;
+      }
+
+      .inline-demo p {
+        margin-bottom: 1rem;
+      }
+
+      .sr-only {
+        position: absolute;
+        left: -9999px;
+      }
+
+      @media (max-width: 900px) {
+        .layout {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const quantity = document.querySelector("#quantity");
+        const output = document.querySelector("#totalOutput");
+        const pricePerUnit = 25;
+
+        function updateTotal() {
+          const total = Number(quantity.value || 0) * pricePerUnit;
+          output.value = total + " €";
+        }
+
+        quantity.addEventListener("input", updateTotal);
+        updateTotal();
+
+        const canvas = document.getElementById("demoCanvas");
+        if (canvas && canvas.getContext) {
+          const ctx = canvas.getContext("2d");
+          ctx.fillStyle = "#e5e7eb";
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.fillStyle = "#2563eb";
+          ctx.fillRect(20, 20, 180, 60);
+          ctx.fillStyle = "#111827";
+          ctx.font = "16px Arial";
+          ctx.fillText("Canvas graphic", 45, 58);
+        }
+      });
+    </script>
+
+    <noscript>
+      <style>
+        .requires-js {
+          display: none;
+        }
+      </style>
+    </noscript>
+  </head>
+  <body>
+    <!-- Page header -->
+    <header class="site-header">
+      <p><strong>Semantic HTML Studio</strong></p>
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="#intro">Introduction</a></li>
+          <li><a href="#article">Article</a></li>
+          <li><a href="#media">Media</a></li>
+          <li><a href="#data">Data</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <div class="layout">
+        <div class="content">
+          <!-- Intro section -->
+          <section id="intro" aria-labelledby="intro-heading" class="card">
+            <header>
+              <h1 id="intro-heading">A real-world semantic HTML5 page</h1>
+              <p>
+                Published on
+                <time datetime="2026-04-07">April 7, 2026</time>
+                by <span>Editorial Team</span>.
+              </p>
+            </header>
+
+            <p>
+              This page demonstrates how semantic HTML describes
+              <strong>structure</strong>, <em>meaning</em>, and
+              <mark>purpose</mark>
+              rather than only visual appearance.
+            </p>
+
+            <p>
+              It includes sectioning elements, grouping elements, text-level
+              semantics, forms, tables, media, and interactive patterns in one
+              coherent example.
+            </p>
+
+            <hr />
+
+            <p>
+              A term can be introduced with
+              <dfn id="def-semantic-html">semantic HTML</dfn>, which means using
+              elements according to their meaning. For example,
+              <abbr title="HyperText Markup Language">HTML</abbr> uses
+              <code>&lt;article&gt;</code> for standalone content and
+              <code>&lt;nav&gt;</code> for navigation.
+            </p>
+
+            <p>
+              You can also represent machine-readable values with
+              <data value="SKU-2048">Product ref. SKU-2048</data>.
+            </p>
+
+            <footer>
+              <small>Introductory section footer: last updated today.</small>
+            </footer>
+          </section>
+
+          <!-- Article -->
+          <article id="article" aria-labelledby="article-heading" class="card">
+            <header>
+              <h2 id="article-heading">
+                Featured article: Why semantics matter
+              </h2>
+              <p>
+                By <span class="author">Open Web Team</span> · Reading time:
+                <time datetime="PT5M">5 minutes</time>
+              </p>
+            </header>
+
+            <section aria-labelledby="grouping-heading">
+              <h3 id="grouping-heading">Grouping content in context</h3>
+
+              <p>
+                A paragraph is a logical unit of prose. A list is a sequence of
+                related items. A figure is self-contained content, often with a
+                caption.
+              </p>
+
+              <blockquote cite="https://example.com/semantic-web">
+                <p>
+                  Semantic markup makes documents easier to navigate for both
+                  humans and machines.
+                </p>
+              </blockquote>
+
+              <p>
+                In short inline examples, you may use:
+                <q cite="https://example.com">meaning before styling</q>,
+                <cite>Designing with Web Standards</cite>, and small annotations
+                like <small>fine print text</small>.
+              </p>
+
+              <p>
+                Words can have nuanced inline meaning:
+                <i>bonjour</i> for a foreign word, <b>important keyword</b> for
+                attention, <u>annotation-like emphasis</u>, H<sub>2</sub>O for
+                chemistry, x<sup>2</sup> for exponents, and a deprecated price
+                like <s>49 €</s> replaced by <strong>25 €</strong>.
+              </p>
+
+              <p>
+                User instructions may show keyboard input such as
+                <kbd>Ctrl</kbd> + <kbd>S</kbd>, program output like
+                <samp>Build completed successfully</samp>, a variable such as
+                <var>n</var>, and a forced line break for an address:<br />
+                18 Rue Exemple<br />
+                Rennes, France
+              </p>
+
+              <p>
+                Long technical strings may allow a word break:
+                superlongcomponentname<wbr />withoptionalbreakpoint.
+              </p>
+
+              <p>
+                Bidirectional text examples:
+                <bdi>مرحبا</bdi>
+                and
+                <bdo dir="rtl"
+                  >This text is reversed by direction override.</bdo
+                >
+              </p>
+
+              <p>
+                Ruby annotation example:
+                <ruby>
+                  漢 <rp>(</rp><rt>kan</rt><rp>)</rp> 字 <rp>(</rp><rt>ji</rt
+                  ><rp>)</rp>
+                </ruby>
+              </p>
+
+              <pre><code>article > section > h2 + p + figure + footer</code></pre>
+
+              <ul>
+                <li>Use lists for related peer items</li>
+                <li>Use paragraphs for prose</li>
+                <li>Use sections for thematic grouping</li>
+              </ul>
+
+              <ol>
+                <li>Plan the structure</li>
+                <li>Choose semantic elements</li>
+                <li>Enhance with CSS and JavaScript</li>
+              </ol>
+
+              <dl>
+                <dt>Sectioning content</dt>
+                <dd>Elements that define thematic structure.</dd>
+                <dt>Grouping content</dt>
+                <dd>Elements that organize blocks within a section.</dd>
+                <dt>Text-level semantics</dt>
+                <dd>Elements that add meaning inside phrases and sentences.</dd>
+              </dl>
+            </section>
+
+            <section id="media" aria-labelledby="media-heading">
+              <h3 id="media-heading">Embedded media</h3>
+
+              <figure>
+                <picture>
+                  <source
+                    srcset="images/semantic-demo-large.webp"
+                    type="image/webp"
+                    media="(min-width: 800px)"
+                  />
+                  <source
+                    srcset="images/semantic-demo-small.jpg"
+                    type="image/jpeg"
+                  />
+                  <img
+                    src="images/semantic-demo-small.jpg"
+                    alt="Diagram showing semantic page regions"
+                  />
+                </picture>
+                <figcaption>
+                  Responsive image inside a figure with a caption.
+                </figcaption>
+              </figure>
+
+              <figure>
+                <svg
+                  viewBox="0 0 240 100"
+                  role="img"
+                  aria-labelledby="svgTitle svgDesc"
+                >
+                  <title id="svgTitle">Simple semantic diagram</title>
+                  <desc id="svgDesc">
+                    A diagram with three labeled boxes: structure, grouping, and
+                    inline semantics.
+                  </desc>
+                  <rect x="10" y="20" width="60" height="50" rx="6"></rect>
+                  <rect x="90" y="20" width="60" height="50" rx="6"></rect>
+                  <rect x="170" y="20" width="60" height="50" rx="6"></rect>
+                  <text x="20" y="50">Structure</text>
+                  <text x="100" y="50">Grouping</text>
+                  <text x="182" y="50">Inline</text>
+                </svg>
+                <figcaption>
+                  Inline SVG for scalable diagrams and icons.
+                </figcaption>
+              </figure>
+
+              <figure>
+                <canvas
+                  id="demoCanvas"
+                  width="220"
+                  height="100"
+                  aria-label="Canvas example graphic"
+                ></canvas>
+                <figcaption>
+                  Canvas used for script-generated graphics.
+                </figcaption>
+              </figure>
+
+              <figure>
+                <video controls width="480">
+                  <source src="media/demo-video.mp4" type="video/mp4" />
+                  <track
+                    kind="captions"
+                    src="media/demo-captions.vtt"
+                    srclang="en"
+                    label="English captions"
+                  />
+                  Sorry, your browser does not support the video element.
+                </video>
+                <figcaption>
+                  Embedded video with a source and caption track.
+                </figcaption>
+              </figure>
+
+              <figure>
+                <audio controls>
+                  <source src="media/demo-audio.mp3" type="audio/mpeg" />
+                  Your browser does not support the audio element.
+                </audio>
+                <figcaption>Embedded audio player.</figcaption>
+              </figure>
+
+              <figure>
+                <iframe
+                  src="https://example.com"
+                  title="Example embedded page"
+                  loading="lazy"
+                  width="560"
+                  height="315"
+                >
+                </iframe>
+                <figcaption>
+                  Iframe embedding an external page or application.
+                </figcaption>
+              </figure>
+
+              <figure>
+                <object
+                  data="docs/sample.pdf"
+                  type="application/pdf"
+                  width="100%"
+                  height="300"
+                >
+                  <param name="view" value="FitH" />
+                  <p>
+                    Your browser cannot display the PDF.
+                    <a href="docs/sample.pdf">Download the document</a>.
+                  </p>
+                </object>
+                <figcaption>
+                  Object element embedding a PDF with a fallback.
+                </figcaption>
+              </figure>
+
+              <figure>
+                <embed
+                  src="docs/sample.pdf"
+                  type="application/pdf"
+                  width="100%"
+                  height="200"
+                />
+                <figcaption>
+                  Embed element shown here for completeness.
+                </figcaption>
+              </figure>
+
+              <p>Mathematical notation can also be marked up:</p>
+
+              <math display="block">
+                <msup>
+                  <mi>x</mi>
+                  <mn>2</mn>
+                </msup>
+                <mo>+</mo>
+                <msup>
+                  <mi>y</mi>
+                  <mn>2</mn>
+                </msup>
+                <mo>=</mo>
+                <msup>
+                  <mi>z</mi>
+                  <mn>2</mn>
+                </msup>
+              </math>
+            </section>
+
+            <footer>
+              <p>
+                Continue to the <a href="#contact">contact form</a> or review
+                the <a href="#data">data table</a>.
+              </p>
+            </footer>
+          </article>
+
+          <!-- Data section -->
+          <section id="data" aria-labelledby="data-heading" class="card">
+            <header>
+              <h2 id="data-heading">Structured data table</h2>
+              <p>Tables are for tabular data, not page layout.</p>
+            </header>
+
+            <table>
+              <caption>
+                Semantic element usage summary
+              </caption>
+
+              <colgroup>
+                <col />
+                <col />
+                <col />
+              </colgroup>
+
+              <thead>
+                <tr>
+                  <th scope="col">Element</th>
+                  <th scope="col">Category</th>
+                  <th scope="col">Typical use</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                <tr>
+                  <th scope="row">header</th>
+                  <td>Landmark / structural</td>
+                  <td>Introductory content for a page or section</td>
+                </tr>
+                <tr>
+                  <th scope="row">article</th>
+                  <td>Sectioning content</td>
+                  <td>Self-contained reusable content</td>
+                </tr>
+                <tr>
+                  <th scope="row">figure</th>
+                  <td>Grouping content</td>
+                  <td>Self-contained media with caption</td>
+                </tr>
+              </tbody>
+
+              <tfoot>
+                <tr>
+                  <td colspan="3">End of summary table.</td>
+                </tr>
+              </tfoot>
+            </table>
+          </section>
+
+          <!-- Contact form -->
+          <section id="contact" aria-labelledby="contact-heading" class="card">
+            <header>
+              <h2 id="contact-heading">Contact / order form</h2>
+              <p>This form demonstrates common form-associated elements.</p>
+            </header>
+
+            <form action="/submit" method="post">
+              <fieldset>
+                <legend>Personal information</legend>
+
+                <p>
+                  <label for="name">Full name</label>
+                  <input
+                    id="name"
+                    name="name"
+                    type="text"
+                    autocomplete="name"
+                    required
+                  />
+                </p>
+
+                <p>
+                  <label for="email">Email</label>
+                  <input
+                    id="email"
+                    name="email"
+                    type="email"
+                    autocomplete="email"
+                    required
+                  />
+                </p>
+
+                <p>
+                  <label for="role">Role</label>
+                  <input
+                    id="role"
+                    name="role"
+                    list="role-list"
+                    placeholder="Choose or type a role"
+                  />
+                  <datalist id="role-list">
+                    <option value="Architect"></option>
+                    <option value="Developer"></option>
+                    <option value="Designer"></option>
+                    <option value="Student"></option>
+                  </datalist>
+                </p>
+              </fieldset>
+
+              <fieldset>
+                <legend>Project details</legend>
+
+                <p>
+                  <label for="topic">Topic</label>
+                  <select id="topic" name="topic">
+                    <optgroup label="Web">
+                      <option value="semantics">Semantic HTML</option>
+                      <option value="accessibility">Accessibility</option>
+                    </optgroup>
+                    <optgroup label="Design">
+                      <option value="layout">Layout system</option>
+                      <option value="branding">Branding</option>
+                    </optgroup>
+                  </select>
+                </p>
+
+                <p>
+                  <label for="quantity">Estimated quantity</label>
+                  <input
+                    id="quantity"
+                    name="quantity"
+                    type="number"
+                    min="0"
+                    value="2"
+                  />
+                </p>
+
+                <p class="requires-js">
+                  <label for="totalOutput">Computed total</label>
+                  <output
+                    id="totalOutput"
+                    name="totalOutput"
+                    for="quantity"
+                  ></output>
+                </p>
+
+                <p>
+                  <label for="message">Message</label>
+                  <textarea id="message" name="message" rows="5"></textarea>
+                </p>
+
+                <p>
+                  <label for="satisfaction">Expected satisfaction level</label>
+                  <meter id="satisfaction" min="0" max="100" value="78">
+                    78%
+                  </meter>
+                </p>
+
+                <p>
+                  <label for="completion">Application progress</label>
+                  <progress id="completion" max="100" value="60">60%</progress>
+                </p>
+              </fieldset>
+
+              <fieldset>
+                <legend>Consent and actions</legend>
+
+                <p>
+                  <label>
+                    <input type="checkbox" name="terms" required />
+                    I accept the terms and conditions
+                  </label>
+                </p>
+
+                <p>
+                  <label>
+                    <input
+                      type="radio"
+                      name="contact-method"
+                      value="email"
+                      checked
+                    />
+                    Contact me by email
+                  </label>
+                  <label>
+                    <input type="radio" name="contact-method" value="phone" />
+                    Contact me by phone
+                  </label>
+                </p>
+
+                <button type="submit">Submit form</button>
+                <button type="reset">Reset</button>
+              </fieldset>
+            </form>
+
+            <details>
+              <summary>Why use semantic form markup?</summary>
+              <p>
+                Proper labels, fieldsets, legends, and input types improve
+                accessibility, usability, validation, and machine understanding.
+              </p>
+            </details>
+          </section>
+
+          <!-- Template example -->
+          <section aria-labelledby="template-heading" class="card">
+            <h2 id="template-heading">Template and component placeholder</h2>
+
+            <p>
+              The <code>&lt;template&gt;</code> element stores inert markup that
+              scripts can clone later.
+            </p>
+
+            <template id="card-template">
+              <article class="card">
+                <h3>Generated card title</h3>
+                <p>
+                  This content lives inside a template until JavaScript uses it.
+                </p>
+                <slot name="extra">Fallback slot content</slot>
+              </article>
+            </template>
+          </section>
+        </div>
+
+        <!-- Sidebar -->
+        <aside class="sidebar" aria-labelledby="sidebar-heading">
+          <h2 id="sidebar-heading">Related information</h2>
+
+          <section aria-labelledby="quick-links-heading">
+            <h3 id="quick-links-heading">Quick links</h3>
+            <nav aria-label="Sidebar">
+              <ul>
+                <li><a href="#intro">What is semantic HTML?</a></li>
+                <li><a href="#media">Embedded media examples</a></li>
+                <li><a href="#contact">Form demo</a></li>
+              </ul>
+            </nav>
+          </section>
+
+          <section aria-labelledby="announcement-heading">
+            <h3 id="announcement-heading">Announcement</h3>
+            <p>
+              Next workshop:
+              <time datetime="2026-05-02T18:00">May 2, 2026 at 18:00</time>
+            </p>
+          </section>
+        </aside>
+      </div>
+    </main>
+
+    <!-- Page footer -->
+    <footer class="site-footer">
+      <p>&copy; <time datetime="2026">2026</time> Semantic HTML Studio</p>
+      <p>
+        <a href="/privacy">Privacy</a> ·
+        <a href="/terms">Terms</a>
+      </p>
+      <address>
+        Contact:
+        <a href="mailto:hello@example.com">hello@example.com</a>
+      </address>
+    </footer>
+  </body>
+</html>

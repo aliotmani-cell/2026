@@ -1,0 +1,1948 @@
+/* =========================
+   1. CSS Reset / Base
+   ========================= */
+
+/* 
+  Universal box-sizing reset./* =========================
+   1. CSS Reset / Base
+   ========================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: light;
+  scroll-behavior: smooth;
+}
+
+body,
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+figure,
+blockquote {
+  margin: 0;
+}
+
+img,
+picture {
+  display: block;
+  max-width: 100%;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul[role="list"],
+ol[role="list"] {
+  list-style: none;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* =========================
+   2. Design Tokens
+   ========================= */
+
+:root {
+  --color-bg: #f5f7fb;
+  --color-surface: #ffffff;
+  --color-surface-alt: #eef2f7;
+  --color-text: #111827;
+  --color-text-muted: #4b5563;
+  --color-border: #dbe1ea;
+  --color-accent: #2563eb;
+  --color-accent-hover: #1d4ed8;
+  --color-shadow: 0 10px 30px rgba(17, 24, 39, 0.08);
+
+  --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.25rem;
+
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 5rem;
+
+  --container-width: 72rem;
+  --transition: 180ms ease;
+}
+
+/* =========================
+   3. Global Styles
+   ========================= */
+
+body {
+  font-family: var(--font-sans);
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+::selection {
+  background: rgba(37, 99, 235, 0.18);
+}
+
+.container {
+  width: min(100% - 2rem, var(--container-width));
+  margin-inline: auto;
+}
+
+section,
+aside,
+footer {
+  padding-block: var(--space-3xl);
+}
+
+p {
+  max-width: 65ch;
+  color: var(--color-text-muted);
+}
+
+h1,
+h2,
+h3 {
+  color: var(--color-text);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+h1 {
+  font-size: clamp(2.5rem, 5vw, 4.75rem);
+  max-width: 12ch;
+}
+
+h2 {
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  margin-bottom: var(--space-md);
+}
+
+h3 {
+  font-size: 1.25rem;
+  margin-bottom: var(--space-sm);
+}
+
+p + p {
+  margin-top: var(--space-md);
+}
+
+/* =========================
+   4. Accessibility
+   ========================= */
+
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 1rem;
+  z-index: 1000;
+  padding: 0.75rem 1rem;
+  background: var(--color-text);
+  color: #ffffff;
+  border-radius: var(--radius-sm);
+  transition: top var(--transition);
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* =========================
+   5. Header / Navigation
+   ========================= */
+
+header {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(219, 225, 234, 0.8);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+header .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-lg);
+  min-height: 4.75rem;
+}
+
+.site-title a {
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+  padding: 0;
+  margin: 0;
+}
+
+nav a {
+  position: relative;
+  color: var(--color-text-muted);
+  font-weight: 500;
+  transition: color var(--transition);
+}
+
+nav a:hover,
+nav a:focus-visible {
+  color: var(--color-text);
+}
+
+nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -0.35rem;
+  width: 100%;
+  height: 2px;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--transition);
+}
+
+nav a:hover::after,
+nav a:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* =========================
+   6. Hero Section
+   ========================= */
+
+main > section:first-of-type {
+  padding-block: 6rem;
+}
+
+main > section:first-of-type .container {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+main > section:first-of-type p:first-child {
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-accent);
+}
+
+main > section:first-of-type p:last-of-type {
+  font-size: 1.1rem;
+  max-width: 58ch;
+}
+
+main > section:first-of-type p:last-of-type + p,
+main > section:first-of-type p:last-child {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+/* =========================
+   7. Buttons / Action Links
+   ========================= */
+
+a[href="#projects"],
+a[href="#contact"],
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.9rem;
+  padding: 0.8rem 1.2rem;
+  border-radius: 999px;
+  font-weight: 600;
+  transition:
+    background-color var(--transition),
+    color var(--transition),
+    border-color var(--transition),
+    transform var(--transition),
+    box-shadow var(--transition);
+}
+
+a[href="#projects"] {
+  background: var(--color-accent);
+  color: #ffffff;
+  box-shadow: var(--color-shadow);
+}
+
+a[href="#projects"]:hover,
+a[href="#projects"]:focus-visible {
+  background: var(--color-accent-hover);
+  transform: translateY(-1px);
+}
+
+a[href="#contact"] {
+  background: transparent;
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+}
+
+a[href="#contact"]:hover,
+a[href="#contact"]:focus-visible {
+  background: var(--color-surface);
+  transform: translateY(-1px);
+}
+
+/* =========================
+   8. General Section Layout
+   ========================= */
+
+section > .container,
+aside > .container,
+footer > .container {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+section header p {
+  margin-top: var(--space-sm);
+}
+
+/* =========================
+   9. Cards / Articles / Grid
+   ========================= */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-lg);
+}
+
+article {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  box-shadow: var(--color-shadow);
+}
+
+article header p {
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+}
+
+article p {
+  max-width: 60ch;
+}
+
+article + article {
+  margin-top: var(--space-lg);
+}
+
+/* =========================
+   10. Figures / Images
+   ========================= */
+
+figure {
+  margin-top: var(--space-lg);
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-alt);
+}
+
+figure img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+figcaption {
+  padding: var(--space-md);
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+  border-top: 1px solid var(--color-border);
+}
+
+/* =========================
+   11. Aside / Insights
+   ========================= */
+
+aside {
+  background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.5));
+}
+
+aside ul {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: var(--space-md);
+}
+
+aside li a {
+  display: block;
+  padding: 1rem 1.1rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-weight: 500;
+  transition:
+    transform var(--transition),
+    border-color var(--transition),
+    box-shadow var(--transition);
+}
+
+aside li a:hover,
+aside li a:focus-visible {
+  transform: translateY(-2px);
+  border-color: rgba(37, 99, 235, 0.35);
+  box-shadow: var(--color-shadow);
+}
+
+/* =========================
+   12. Footer / Contact / Form
+   ========================= */
+
+footer {
+  background: var(--color-text);
+  color: rgba(255, 255, 255, 0.92);
+}
+
+footer h2,
+footer h3,
+footer p,
+footer small,
+footer a,
+footer label {
+  color: inherit;
+}
+
+footer .container {
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-2xl);
+  align-items: start;
+}
+
+address {
+  font-style: normal;
+  display: grid;
+  gap: var(--space-xs);
+}
+
+form {
+  display: grid;
+  gap: var(--space-sm);
+  max-width: 28rem;
+}
+
+label {
+  font-weight: 600;
+}
+
+input[type="email"] {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  outline: none;
+  transition:
+    border-color var(--transition),
+    background-color var(--transition);
+}
+
+input[type="email"]::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+input[type="email"]:focus {
+  border-color: rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+button {
+  width: fit-content;
+  border: none;
+  background: #ffffff;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+button:hover,
+button:focus-visible {
+  transform: translateY(-1px);
+}
+
+footer small {
+  display: block;
+  grid-column: 1 / -1;
+  padding-top: var(--space-md);
+  opacity: 0.75;
+}
+
+/* =========================
+   13. Focus States
+   ========================= */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.35);
+  outline-offset: 3px;
+}
+}
+}
+
+/* =========================
+   14. Responsive Design
+   ========================= */
+
+@media (max-width: 900px) {
+  header .container {
+    flex-direction: column;
+    justify-content: center;
+    padding-block: 1rem;
+  }
+
+  nav ul {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  footer .container {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    width: min(100% - 1.25rem, var(--container-width));
+  }
+
+  section,
+  aside,
+  footer {
+    padding-block: var(--space-2xl);
+  }
+
+  main > section:first-of-type {
+    padding-block: 4rem;
+  }
+
+  h1 {
+    max-width: 100%;
+  }
+
+  article {
+    padding: var(--space-lg);
+  }
+
+  a[href="#projects"],
+  a[href="#contact"],
+  button {
+    width: 100%;
+  }
+
+  main > section:first-of-type p:last-of-type + p,
+  main > section:first-of-type p:last-child {
+    flex-direction: column;
+  }
+}
+
+  Selector:
+  *           -> every element
+  *::before   -> every generated ::before pseudo-element
+  *::after    -> every generated ::after pseudo-element
+
+  Property:
+  box-sizing: border-box;
+
+  Effect:
+  - width and height include padding and border
+  - makes sizing more predictable
+  - simplifies layout math
+
+  Strategy applied:
+  - broad low-specificity reset
+  - improves maintainability across the entire document
+*/
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* 
+  Styles the root html element.
+
+  color-scheme: light;
+  - tells the browser this page is designed for a light color scheme
+  - may affect built-in UI such as form controls
+
+  scroll-behavior: smooth;
+  - makes in-page anchor navigation scroll smoothly
+  - useful for links like href="#about"
+
+  Strategy applied:
+  - small global enhancement
+  - attached to a semantic root element, not to a fragile class
+*/
+html {
+  color-scheme: light;
+  scroll-behavior: smooth;
+}
+
+/* 
+  Margin reset for common block elements.
+
+  Why:
+  - browsers give many elements default margins
+  - resetting them creates a more controlled starting point
+
+  Selectors:
+  body, h1, h2, h3, p, ul, ol, figure, blockquote
+
+  Strategy applied:
+  - reset only commonly used elements
+  - not a full aggressive reset of everything
+*/
+body,
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+figure,
+blockquote {
+  margin: 0;
+}
+
+/* 
+  Media reset for images and pictures.
+
+  display: block;
+  - removes inline-image baseline spacing issues
+
+  max-width: 100%;
+  - prevents overflow beyond the container
+  - makes media responsive by default
+
+  Strategy applied:
+  - performance and responsiveness baseline
+  - broad element-level default
+*/
+img,
+picture {
+  display: block;
+  max-width: 100%;
+}
+
+/* 
+  Form controls inherit the surrounding font.
+
+  Without this, buttons and inputs often use browser/system defaults
+  that differ from body text.
+
+  Strategy applied:
+  - consistency of typography across interface elements
+*/
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+/* 
+  Global link reset.
+
+  color: inherit;
+  - links inherit the surrounding text color
+
+  text-decoration: none;
+  - removes default underline
+
+  Important note:
+  - visually clean, but you must reintroduce strong hover/focus styling elsewhere
+  - otherwise links may become hard to recognize
+
+  Strategy applied:
+  - controlled visual system
+  - centralized link styling
+*/
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* 
+  Removes bullets and padding from lists that explicitly declare role="list".
+
+  Selector:
+  ul[role="list"], ol[role="list"]
+
+  Meaning:
+  - only lists intentionally marked as "list" in HTML get this reset
+  - avoids indiscriminately stripping all list styles everywhere
+
+  list-style: none;
+  - removes bullets/numbers
+
+  padding: 0;
+  - removes default left indentation
+
+  Strategy applied:
+  - attribute selector used intentionally
+  - this is a controlled utility pattern
+*/
+ul[role="list"],
+ol[role="list"] {
+  list-style: none;
+  padding: 0;
+}
+
+/* 
+  Global body defaults.
+
+  min-height: 100vh;
+  - ensures the body can fill at least the viewport height
+
+  line-height: 1.6;
+  - readable default line spacing
+
+  text-rendering: optimizeLegibility;
+  - hints better typographic rendering in some browsers
+
+  -webkit-font-smoothing: antialiased;
+  - smoother text appearance in WebKit-based browsers
+
+  Strategy applied:
+  - typography baseline at document level
+*/
+body {
+  min-height: 100vh;
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* =========================
+   2. Design Tokens
+   ========================= */
+
+/* 
+  :root is the highest-level element selector for CSS custom properties.
+
+  These variables are "design tokens":
+  - centralized reusable values
+  - define colors, spacing, radii, shadows, typography, transitions
+
+  Why this is good:
+  - consistency
+  - easier maintenance
+  - easier theming
+  - fewer magic numbers scattered through the stylesheet
+
+  Strategy applied:
+  - token-driven system
+  - CSS variables instead of repeated literals
+*/
+:root {
+  /* page background */
+  --color-bg: #f5f7fb;
+
+  /* main card/surface background */
+  --color-surface: #ffffff;
+
+  /* alternate surface, useful for figure backgrounds or subtle contrast areas */
+  --color-surface-alt: #eef2f7;
+
+  /* main text color */
+  --color-text: #111827;
+
+  /* softer text color for paragraphs/meta text */
+  --color-text-muted: #4b5563;
+
+  /* border color for cards and controls */
+  --color-border: #dbe1ea;
+
+  /* primary accent color */
+  --color-accent: #2563eb;
+
+  /* hover state for accent */
+  --color-accent-hover: #1d4ed8;
+
+  /* reusable shadow token */
+  --color-shadow: 0 10px 30px rgba(17, 24, 39, 0.08);
+
+  /* font stack:
+     - Inter if available
+     - then UI/system sans-serif fallbacks
+  */
+  --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+  /* radii scale */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.25rem;
+
+  /* spacing scale */
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 5rem;
+
+  /* maximum content width for main container */
+  --container-width: 72rem;
+
+  /* reusable transition timing */
+  --transition: 180ms ease;
+}
+
+/* =========================
+   3. Global Styles
+   ========================= */
+
+/* 
+  Sets the body's main visual defaults.
+
+  font-family: var(--font-sans);
+  - uses the font stack defined in :root
+
+  background: var(--color-bg);
+  - page background color
+
+  color: var(--color-text);
+  - default text color
+
+  Strategy applied:
+  - document-level defaults first
+*/
+body {
+  font-family: var(--font-sans);
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+/* 
+  Styles text selection highlight.
+
+  ::selection:
+  - pseudo-element representing selected text
+
+  background:
+  - light accent tint
+
+  Strategy applied:
+  - subtle polish
+  - no functional dependency
+*/
+::selection {
+  background: rgba(37, 99, 235, 0.18);
+}
+
+/* 
+  Reusable layout class for width constraint and centering.
+
+  width: min(100% - 2rem, var(--container-width));
+  - container width is the smaller of:
+    1) full width minus horizontal gutters
+    2) the maximum allowed container width
+
+  margin-inline: auto;
+  - centers horizontally in logical inline direction
+
+  Why class selector?
+  - this is a reusable layout object
+  - exactly the right use case for a class
+
+  Strategy applied:
+  - layout object class
+  - reusable, low-specificity, scalable
+*/
+.container {
+  width: min(100% - 2rem, var(--container-width));
+  margin-inline: auto;
+}
+
+/* 
+  Adds vertical spacing to major page regions.
+
+  Selectors:
+  section, aside, footer
+
+  padding-block:
+  - logical property for top and bottom padding
+
+  Why logical property?
+  - more writing-mode friendly than padding-top/padding-bottom
+
+  Strategy applied:
+  - semantic elements receive broad section spacing
+*/
+section,
+aside,
+footer {
+  padding-block: var(--space-3xl);
+}
+
+/* 
+  Paragraph defaults.
+
+  max-width: 65ch;
+  - restricts line length for readability
+  - ch ≈ width of the "0" character
+  - very useful for readable text measure
+
+  color: var(--color-text-muted);
+  - paragraphs use softer text tone than headings
+
+  Strategy applied:
+  - typography readability
+  - broad element-based default
+*/
+p {
+  max-width: 65ch;
+  color: var(--color-text-muted);
+}
+
+/* 
+  Shared heading styles.
+
+  line-height: 1.15;
+  - tighter than paragraphs for stronger heading rhythm
+
+  letter-spacing: -0.02em;
+  - subtle tightening for modern heading appearance
+
+  Strategy applied:
+  - heading hierarchy controlled visually in CSS
+  - semantic levels remain in HTML
+*/
+h1,
+h2,
+h3 {
+  color: var(--color-text);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+/* 
+  Main page heading.
+
+  font-size: clamp(2.5rem, 5vw, 4.75rem);
+  - fluid typography:
+    minimum 2.5rem
+    preferred 5vw
+    maximum 4.75rem
+
+  max-width: 12ch;
+  - keeps the heading from becoming too wide
+
+  Strategy applied:
+  - responsive typography without many media queries
+*/
+h1 {
+  font-size: clamp(2.5rem, 5vw, 4.75rem);
+  max-width: 12ch;
+}
+
+/* 
+  Section-level heading size and spacing.
+*/
+h2 {
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  margin-bottom: var(--space-md);
+}
+
+/* 
+  Third-level heading size and spacing.
+*/
+h3 {
+  font-size: 1.25rem;
+  margin-bottom: var(--space-sm);
+}
+
+/* 
+  Adjacent sibling selector.
+
+  p + p
+  - selects any paragraph immediately preceded by another paragraph
+
+  margin-top:
+  - creates vertical rhythm between consecutive paragraphs
+
+  Strategy applied:
+  - elegant low-markup spacing rule
+  - avoids extra spacing classes for simple prose flows
+*/
+p + p {
+  margin-top: var(--space-md);
+}
+
+/* =========================
+   4. Accessibility
+   ========================= */
+
+/* 
+  Skip link styling.
+
+  Goal:
+  - keep it visually hidden offscreen by default
+  - reveal it when focused by keyboard users
+
+  position: absolute;
+  - remove from normal flow and position precisely
+
+  top: -100%;
+  - pushes it out of view initially
+
+  left: 1rem;
+  - horizontal offset when shown
+
+  z-index: 1000;
+  - ensures it appears above other content
+
+  transition: top var(--transition);
+  - animated reveal on focus
+
+  Strategy applied:
+  - accessibility-first enhancement
+*/
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 1rem;
+  z-index: 1000;
+  padding: 0.75rem 1rem;
+  background: var(--color-text);
+  color: #ffffff;
+  border-radius: var(--radius-sm);
+  transition: top var(--transition);
+}
+
+/* 
+  When keyboard focus reaches the skip link, bring it into view.
+*/
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* =========================
+   5. Header / Navigation
+   ========================= */
+
+/* 
+  Styles all header elements.
+
+  Important note:
+  - because this selector is just "header", it affects:
+    - the page header
+    - section headers
+    - article headers
+
+  In this particular stylesheet, the intention seems to be mainly the page header.
+  That means this selector is broader than ideal.
+
+  background: translucent white
+  backdrop-filter: blur(14px)
+  - creates glass-like sticky header effect
+  - visually contemporary, but slightly heavier rendering cost
+
+  position: sticky;
+  top: 0;
+  - header sticks to the top while scrolling
+
+  z-index: 100;
+  - stays above content
+
+  Strategy observation:
+  - nice effect, but a dedicated class like .site-header would be safer
+*/
+header {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(219, 225, 234, 0.8);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+/* 
+  Targets .container only when it is inside a header.
+
+  display: flex;
+  - arrange branding and nav in a row
+
+  align-items: center;
+  - vertical alignment
+
+  justify-content: space-between;
+  - pushes branding and nav apart
+
+  gap:
+  - spacing between flex children
+
+  min-height:
+  - stable header height
+
+  Strategy applied:
+  - shallow descendant selector
+  - relationship-based styling within a section
+*/
+header .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-lg);
+  min-height: 4.75rem;
+}
+
+/* 
+  Styles the link inside the site title wrapper.
+
+  .site-title a
+  - shallow, targeted descendant selector
+  - acceptable because it styles a clear component relationship
+*/
+.site-title a {
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* 
+  Styles the list inside navigation.
+
+  list-style: none;
+  - remove bullets
+
+  display: flex;
+  - horizontal menu
+
+  padding/margin: 0;
+  - reset browser list spacing
+*/
+nav ul {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+  padding: 0;
+  margin: 0;
+}
+
+/* 
+  Styles links inside navigation.
+
+  position: relative;
+  - needed because ::after is absolutely positioned relative to the link
+
+  transition: color ...
+  - smooth hover/focus color change
+*/
+nav a {
+  position: relative;
+  color: var(--color-text-muted);
+  font-weight: 500;
+  transition: color var(--transition);
+}
+
+/* 
+  Hover and keyboard focus-visible state for nav links.
+*/
+nav a:hover,
+nav a:focus-visible {
+  color: var(--color-text);
+}
+
+/* 
+  Decorative underline pseudo-element for nav links.
+
+  content: "";
+  - required for pseudo-element to exist
+
+  position: absolute;
+  left: 0;
+  bottom: -0.35rem;
+  - positions the underline slightly below text
+
+  transform: scaleX(0);
+  - initially hidden
+
+  transform-origin: left;
+  - animates outward from left edge
+
+  Strategy applied:
+  - decoration via pseudo-element, no extra HTML needed
+*/
+nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -0.35rem;
+  width: 100%;
+  height: 2px;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--transition);
+}
+
+/* 
+  On hover/focus-visible, reveal the underline by scaling it to full width.
+*/
+nav a:hover::after,
+nav a:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* =========================
+   6. Hero Section
+   ========================= */
+
+/* 
+  Targets the first <section> inside <main>.
+
+  main > section:first-of-type
+
+  Meaning:
+  - direct child section of main
+  - specifically the first section
+
+  This is a positional selector.
+  It works, but it is fragile:
+  - if the HTML order changes, styles break
+  - if another section is inserted before hero, the wrong section gets these styles
+
+  Better production strategy:
+  - use a dedicated class like .hero
+
+  padding-block: 6rem;
+  - extra large hero spacing
+*/
+main > section:first-of-type {
+  padding-block: 6rem;
+}
+
+/* 
+  Targets the .container inside that first section.
+  Uses grid with gap for internal spacing.
+
+  Again, functional but positional.
+*/
+main > section:first-of-type .container {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+/* 
+  Targets the first paragraph in the hero section.
+
+  This styles the eyebrow/kicker text.
+
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  - common UI pattern for label-like text
+
+  Again, dependent on DOM position.
+*/
+main > section:first-of-type p:first-child {
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-accent);
+}
+
+/* 
+  Targets the last paragraph of its type in the hero section.
+  In this markup, that means the main descriptive text.
+
+  max-width: 58ch;
+  - slightly narrower readable measure
+*/
+main > section:first-of-type p:last-of-type {
+  font-size: 1.1rem;
+  max-width: 58ch;
+}
+
+/* 
+  Targets the paragraph immediately after the last-of-type paragraph,
+  and also the last paragraph.
+
+  In practice here, this becomes the action-links group.
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+
+  Again:
+  - effective for the current markup
+  - brittle because it depends on exact paragraph order
+
+  Better:
+  - dedicated class like .hero-actions
+*/
+main > section:first-of-type p:last-of-type + p,
+main > section:first-of-type p:last-child {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+/* =========================
+   7. Buttons / Action Links
+   ========================= */
+
+/* 
+  Shared button-like styling for:
+  - link to #projects
+  - link to #contact
+  - actual button element
+
+  Selector strategy:
+  - attribute selectors on href are being used as styling hooks
+  - this works, but is not ideal for scalability
+  - classes such as .button .button-primary .button-secondary are better
+
+  display: inline-flex;
+  - allows centering of inline control content
+
+  min-height:
+  - ensures usable click target
+
+  border-radius: 999px;
+  - creates pill shape
+
+  transition:
+  - multiple properties animated smoothly
+*/
+a[href="#projects"],
+a[href="#contact"],
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.9rem;
+  padding: 0.8rem 1.2rem;
+  border-radius: 999px;
+  font-weight: 600;
+  transition:
+    background-color var(--transition),
+    color var(--transition),
+    border-color var(--transition),
+    transform var(--transition),
+    box-shadow var(--transition);
+}
+
+/* 
+  Primary action style applied specifically to the projects anchor link.
+*/
+a[href="#projects"] {
+  background: var(--color-accent);
+  color: #ffffff;
+  box-shadow: var(--color-shadow);
+}
+
+/* hover/focus-visible state for primary action */
+a[href="#projects"]:hover,
+a[href="#projects"]:focus-visible {
+  background: var(--color-accent-hover);
+  transform: translateY(-1px);
+}
+
+/* 
+  Secondary action style applied specifically to the contact anchor link.
+*/
+a[href="#contact"] {
+  background: transparent;
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+}
+
+/* hover/focus-visible state for secondary action */
+a[href="#contact"]:hover,
+a[href="#contact"]:focus-visible {
+  background: var(--color-surface);
+  transform: translateY(-1px);
+}
+
+/* =========================
+   8. General Section Layout
+   ========================= */
+
+/* 
+  Targets direct .container children of section, aside, and footer.
+
+  display: grid;
+  gap: var(--space-lg);
+
+  This is a broad layout pattern:
+  - each major region's container becomes a vertical grid stack
+
+  Strategy applied:
+  - reusable layout behavior expressed via structure
+  - shallow selector depth
+*/
+section > .container,
+aside > .container,
+footer > .container {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+/* 
+  Targets paragraphs inside headers that are inside sections.
+
+  section header p
+
+  Adds spacing above explanatory paragraph under a section heading.
+
+  Note:
+  - this is a fairly broad descendant selector
+  - okay for this document
+  - in larger systems, a class like .section-header p may be safer
+*/
+section header p {
+  margin-top: var(--space-sm);
+}
+
+/* =========================
+   9. Cards / Articles / Grid
+   ========================= */
+
+/* 
+  Grid layout utility class.
+
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  - three equal columns
+
+  gap:
+  - spacing between cards
+
+  Strategy applied:
+  - layout object class
+  - highly reusable
+*/
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-lg);
+}
+
+/* 
+  Styles all article elements as cards.
+
+  background / border / radius / padding / shadow
+  - gives article blocks card appearance
+
+  Important note:
+  - all <article> elements everywhere receive card styling
+  - that may be intended here
+  - but in a larger project, .card or .project-card might be safer
+
+  Strategy observation:
+  - semantic element selector used as component style hook
+  - okay in smaller systems, riskier in larger ones
+*/
+article {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  box-shadow: var(--color-shadow);
+}
+
+/* 
+  Meta text inside article headers.
+*/
+article header p {
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+}
+
+/* 
+  Slightly narrower line length inside articles.
+*/
+article p {
+  max-width: 60ch;
+}
+
+/* 
+  Adjacent sibling selector for stacked articles.
+
+  article + article
+  - any article immediately following another article
+
+  Adds top margin when articles are stacked vertically.
+
+  Note:
+  - in grid contexts, this margin may not always be desirable
+  - depends on layout usage
+*/
+article + article {
+  margin-top: var(--space-lg);
+}
+
+/* =========================
+   10. Figures / Images
+   ========================= */
+
+/* 
+  Styles figure blocks.
+
+  margin-top:
+  - spacing above figure
+
+  overflow: hidden;
+  - clips inner image to rounded corners
+
+  background:
+  - fallback / visual base behind media
+*/
+figure {
+  margin-top: var(--space-lg);
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-alt);
+}
+
+/* 
+  Styles images inside figures.
+
+  width: 100%;
+  - fill figure width
+
+  height: auto;
+  - preserve aspect ratio
+
+  object-fit: cover;
+  - relevant when an explicit height exists
+  - here it is mostly harmless, but not heavily used without fixed box dimensions
+*/
+figure img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+/* 
+  Figure caption styles.
+*/
+figcaption {
+  padding: var(--space-md);
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+  border-top: 1px solid var(--color-border);
+}
+
+/* =========================
+   11. Aside / Insights
+   ========================= */
+
+/* 
+  Styles the aside region background.
+
+  linear-gradient(...)
+  - subtle tonal shift from transparent to light white tint
+  - visually separates the aside from main content
+*/
+aside {
+  background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.5));
+}
+
+/* 
+  Styles lists inside aside.
+
+  list-style: none;
+  - remove bullets
+
+  display: grid;
+  - vertical stacked list with gap
+*/
+aside ul {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: var(--space-md);
+}
+
+/* 
+  Styles links inside aside list items as cards.
+
+  display: block;
+  - entire card area becomes clickable
+
+  transition:
+  - enables hover/focus animation
+
+  Strategy applied:
+  - structural descendant selector inside a clearly scoped semantic region
+*/
+aside li a {
+  display: block;
+  padding: 1rem 1.1rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-weight: 500;
+  transition:
+    transform var(--transition),
+    border-color var(--transition),
+    box-shadow var(--transition);
+}
+
+/* hover/focus-visible interaction state for aside links */
+aside li a:hover,
+aside li a:focus-visible {
+  transform: translateY(-2px);
+  border-color: rgba(37, 99, 235, 0.35);
+  box-shadow: var(--color-shadow);
+}
+
+/* =========================
+   12. Footer / Contact / Form
+   ========================= */
+
+/* 
+  Footer region styles.
+
+  Dark background + light text for contrast and visual separation.
+*/
+footer {
+  background: var(--color-text);
+  color: rgba(255, 255, 255, 0.92);
+}
+
+/* 
+  Makes several common footer descendants inherit the footer text color.
+
+  Why:
+  - headings, links, paragraphs, and labels would otherwise use earlier defaults
+  - this ensures consistent footer color scheme
+*/
+footer h2,
+footer h3,
+footer p,
+footer small,
+footer a,
+footer label {
+  color: inherit;
+}
+
+/* 
+  Footer container grid.
+
+  grid-template-columns: repeat(2, 1fr);
+  - two equal columns
+
+  gap:
+  - larger spacing between footer areas
+
+  align-items: start;
+  - aligns grid items to the top
+*/
+footer .container {
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-2xl);
+  align-items: start;
+}
+
+/* 
+  Address styling.
+
+  font-style: normal;
+  - removes browser italic default from <address>
+
+  display: grid; gap:
+  - stacks contact lines neatly
+*/
+address {
+  font-style: normal;
+  display: grid;
+  gap: var(--space-xs);
+}
+
+/* 
+  Form layout.
+
+  display: grid;
+  - vertical stack layout for label, input, button
+
+  max-width: 28rem;
+  - keeps form readable and not too wide
+*/
+form {
+  display: grid;
+  gap: var(--space-sm);
+  max-width: 28rem;
+}
+
+/* 
+  Labels get stronger emphasis.
+*/
+label {
+  font-weight: 600;
+}
+
+/* 
+  Specific styling for email inputs.
+
+  Selector:
+  input[type="email"]
+  - attribute selector based on semantic input type
+
+  width: 100%;
+  - full width in form
+
+  min-height: 3rem;
+  - comfortable target size
+
+  outline: none;
+  - removes native focus outline
+  Important:
+  - okay only because a custom focus style is added later
+*/
+input[type="email"] {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  outline: none;
+  transition:
+    border-color var(--transition),
+    background-color var(--transition);
+}
+
+/* 
+  Placeholder styling for email input.
+*/
+input[type="email"]::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* 
+  Focus state for email input.
+  Increases contrast and visibility on interaction.
+*/
+input[type="email"]:focus {
+  border-color: rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* 
+  Base button styling.
+
+  width: fit-content;
+  - button shrinks to content width unless overridden responsively
+
+  border: none;
+  - removes default border
+
+  cursor: pointer;
+  - indicates clickability
+*/
+button {
+  width: fit-content;
+  border: none;
+  background: #ffffff;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+/* 
+  Button hover/focus interaction.
+*/
+button:hover,
+button:focus-visible {
+  transform: translateY(-1px);
+}
+
+/* 
+  Footer small print spans the full grid width.
+
+  grid-column: 1 / -1;
+  - starts at first column line and ends at last column line
+
+  opacity: 0.75;
+  - de-emphasized legal/supporting text
+*/
+footer small {
+  display: block;
+  grid-column: 1 / -1;
+  padding-top: var(--space-md);
+  opacity: 0.75;
+}
+
+/* =========================
+   13. Focus States
+   ========================= */
+
+/* 
+  Visible focus ring for keyboard navigation.
+
+  :focus-visible
+  - typically appears for keyboard focus, not every mouse click
+
+  outline:
+  - strong, accessible focus indicator
+
+  outline-offset:
+  - offsets ring away from the edge for clarity
+
+  Strategy applied:
+  - essential accessibility styling
+*/
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.35);
+  outline-offset: 3px;
+}
+
+/* =========================
+   14. Responsive Design
+   ========================= */
+
+/* 
+  Tablet / medium-screen breakpoint.
+
+  @media (max-width: 900px)
+  - these rules apply when the viewport is 900px wide or smaller
+*/
+@media (max-width: 900px) {
+  /* 
+    Header layout becomes vertical stack instead of horizontal row.
+  */
+  header .container {
+    flex-direction: column;
+    justify-content: center;
+    padding-block: 1rem;
+  }
+
+  /* 
+    Nav can wrap onto multiple lines and center itself.
+  */
+  nav ul {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+  }
+
+  /* 
+    Three-column grid collapses to one column.
+  */
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* 
+    Footer two-column layout collapses to one column.
+  */
+  footer .container {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 
+  Mobile / small-screen breakpoint.
+
+  @media (max-width: 640px)
+*/
+@media (max-width: 640px) {
+  /* 
+    Slightly smaller horizontal gutters on small screens.
+  */
+  .container {
+    width: min(100% - 1.25rem, var(--container-width));
+  }
+
+  /* 
+    Reduce vertical section spacing on small screens.
+  */
+  section,
+  aside,
+  footer {
+    padding-block: var(--space-2xl);
+  }
+
+  /* 
+    Reduce hero height on small screens.
+  */
+  main > section:first-of-type {
+    padding-block: 4rem;
+  }
+
+  /* 
+    Let the main heading use the available width.
+  */
+  h1 {
+    max-width: 100%;
+  }
+
+  /* 
+    Reduce article card padding for smaller screens.
+  */
+  article {
+    padding: var(--space-lg);
+  }
+
+  /* 
+    Buttons and CTA links become full-width on mobile.
+  */
+  a[href="#projects"],
+  a[href="#contact"],
+  button {
+    width: 100%;
+  }
+
+  /* 
+    Hero action group becomes vertical instead of horizontal.
+  */
+  main > section:first-of-type p:last-of-type + p,
+  main > section:first-of-type p:last-child {
+    flex-direction: column;
+  }
+}

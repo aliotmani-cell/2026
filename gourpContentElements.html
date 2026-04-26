@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fr-fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="grouping content html elements" />
+    <meta name="author" content="SiDaLi" />
+    <meta property="og:title" content="Page title" />
+    <meta property="og:description" content="grouping content html elements" />
+    <meta name="twitter:title" content="group content elements" />
+    <link rel="stylesheet" href="stylesheet/groupcontent.css" type="text/css" />
+    <title>grouping content html elements</title>
+  </head>
+
+  <body>
+    <p>
+      p element: Semantics: a unit of text (paragraph), use case a Blog text,
+      Descriptions... only for textual content blocks
+    </p>
+    <hr />
+    <p>hr element: Semantics : A shift in topic or section (NOT just a line)</p>
+    <p>use case: Section separator in articles : semantic separation</p>
+    <pre>
+pre element > semantics: Text where whitespace is preserved
+        Use case : code blocks; ASCII diagrams, Logs. Often combined with code element.
+    </pre>
+    <blockquote>
+      blockquote element > semantics: Content quoted from another source.
+    </blockquote>
+
+    <figure>
+      <img src="Assets/spoon.png" alt="Spoon" />
+      <figcaption>this is a spoon a figcaption for the image</figcaption>
+    </figure>
+
+    <figure>
+      <pre>
+            <code>
+                public class HelloWord {
+                    public static void main(String[] args) {
+                        System.out.println("Hello World");
+                    }
+                }
+            </code>
+        </pre>
+      <figcaption>Sample hello world program.</figcaption>
+    </figure>
+  </body>
+</html>
